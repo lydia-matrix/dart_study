@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
-
+import 'Idol.dart';
+/*
 enum Status{
   approved,
   pending,
   rejected,
 }
+*/
+
 //Dart에서는 같은 이름으로 매개변수 타입/형식을 달리해서 오버로드 할 수 없음!!!
 //함수 오버로딩을 지원하지 않고 선택적 매개변수, 네임드 매개변수로 처리
 /*
@@ -38,6 +41,7 @@ int addTwoNumbers({
 }
 */
 
+/*
 //포지셔널 파라미터와 네임드 파라미터를 섞어서 사용 가능.
 //이때 포지셔널 파라미터가 네임드 파라미터보다 반드시 먼저 위치해야 함.
 int addTwoNumbers(int a,{
@@ -46,7 +50,9 @@ int c = 4,
 }){
   return a + b + c;
 }
+*/
 
+/*
 //typedef키워드는 함수의 시그니처를 정의하는 값으로 보면 됨.
 //여기서 시그니처는 반환값 타입(void), 매개변수 개수와 타입 등을 말함.
 //즉 함수 선언부를 정의하는 키워드
@@ -68,8 +74,42 @@ void substract(int x, int y){
 void calculate(int x, int y, Operation oper){
   oper(x, y);
 }
+*/
 
 void main() {
+
+  // 기본 생성자 사용
+  Idol blackPink = Idol('블랙핑크', 4);
+  blackPink.sayName();
+
+  //fromMap이라는 네임드 생성자 사용
+  Idol bts = Idol.fromMap({
+    'name' : 'BTS',
+    'membersCount' : 7,
+  });
+
+  bts.sayName();
+
+
+
+  /*
+  //객체지향(OOP)
+  //Idol blackPink = Idol(); //Idol인스턴스 생성 : 클래스명()
+  Idol blackPink = Idol('블랙핑크');
+
+
+  //메서드 실행
+  blackPink.sayName();
+
+  //name에 'BTS'저장
+  Idol bts = Idol('BTS');
+  bts.sayName();
+  */
+
+
+
+
+
 
   //함수와 람다
   /*
@@ -153,6 +193,7 @@ void main() {
     debugPrint('발생 위치:\n$s');
   }
   */
+  /*
   try {
     int result = int.parse('a'); // FormatException 발생
     print(result);
@@ -166,7 +207,7 @@ void main() {
   } finally {
     print('try-catch 끝!');
   }
-
+  */
   /*
   //연산자
   //기본 수치 연산자 가능(+,-,*,/,%,단항연산자(++,--,+=,-=,*=,/=))
